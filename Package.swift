@@ -2,7 +2,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "jsonfeed-org-json-feed",
+    name: "json-feed",
     platforms: [
         .macOS(.v27),
         .iOS(.v27),
@@ -50,6 +50,7 @@ let package = Package(
             name: "JSON Feed Foundation Integration",
             dependencies: [
                 .target(name: "JSON Feed"),
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
                 .product(name: "Calendar Gregorian", package: "calendar"),

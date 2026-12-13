@@ -1,4 +1,4 @@
-# jsonfeed-org-json-feed
+# json-feed
 
 Use this package when you publish or read a JSON Feed. Start from `JSONFeed.Feed` and add `JSONFeed.Item` values. Add the `JSON Feed Foundation Integration` product and enable the package's `Foundation` trait to encode and decode the JSON document. If you publish an RSS 2.0 feed instead, use rssboard-org-rss.
 
