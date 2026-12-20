@@ -34,6 +34,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-5322", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5646", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iana-media-types", branch: "main"),
     ],
     targets: [
         .target(
@@ -50,20 +51,22 @@ let package = Package(
             name: "JSON Feed Foundation Integration",
             dependencies: [
                 .target(name: "JSON Feed"),
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
-                .product(name: "Calendar Gregorian", package: "calendar"),
-                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
-                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
-                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Foundation"])),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["Foundation"])),
+                .product(name: "IETF RFC 3339", package: "ietf-rfc-3339", condition: .when(traits: ["Foundation"])),
+                .product(name: "Calendar Gregorian", package: "calendar", condition: .when(traits: ["Foundation"])),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322", condition: .when(traits: ["Foundation"])),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646", condition: .when(traits: ["Foundation"])),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["Foundation"])),
                 .product(
                     name: "IETF RFC 3986 Foundation Integration",
-                    package: "ietf-rfc-3986"
+                    package: "ietf-rfc-3986",
+                    condition: .when(traits: ["Foundation"])
                 ),
                 .product(
                     name: "IETF RFC 5322 Foundation Integration",
-                    package: "ietf-rfc-5322"
+                    package: "ietf-rfc-5322",
+                    condition: .when(traits: ["Foundation"])
                 ),
             ]
         ),
@@ -76,6 +79,7 @@ let package = Package(
                 .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
                 .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "IANA Media Types", package: "iana-media-types"),
             ]
         ),
         .testTarget(
@@ -87,6 +91,7 @@ let package = Package(
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "IANA Media Types", package: "iana-media-types"),
             ]
         ),
     ],

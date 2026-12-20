@@ -1,4 +1,5 @@
 import Cardinal
+import IANA_Media_Types
 import IETF_RFC_3986
 import IETF_RFC_5322
 import IETF_RFC_5646
@@ -181,7 +182,7 @@ struct `JSONFeed Tests` {
         )
 
         #expect(attachment.url.value == "https://example.com/video.mp4")
-        #expect(attachment.mimeType.value == "video/mp4")
+        #expect(attachment.mimeType.description == "video/mp4")
         #expect(attachment.title == "Video")
         #expect(attachment.sizeInBytes == 5_242_880)
         #expect(attachment.durationInSeconds == 300)

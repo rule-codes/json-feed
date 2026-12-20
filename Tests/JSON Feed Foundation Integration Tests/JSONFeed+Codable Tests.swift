@@ -1,6 +1,7 @@
 #if Foundation
 
     import Cardinal
+    import IANA_Media_Types
     import Foundation
     import JSON_Feed
     import JSON_Feed_Foundation_Integration
