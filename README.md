@@ -1,10 +1,42 @@
 # json-feed
 
-Use this package when you publish or read a JSON Feed. Start from `JSONFeed.Feed` and add `JSONFeed.Item` values. Add the `JSON Feed Foundation Integration` product and enable the package's `Foundation` trait to encode and decode the JSON document. If you publish an RSS 2.0 feed instead, use rssboard-org-rss.
+Use this package when you publish or read a JSON Feed.
 
-## Laws
+Class: standard.
 
-- A new `JSONFeed.Feed` carries the JSON Feed 1.1 version URL unless you pass another. Decoding accepts only the 1.1 and 1 version URLs and refuses any other.
-- With `JSON Feed Foundation Integration` and the `Foundation` trait, members use the specification's snake case names, such as `home_page_url`, `content_html` and `size_in_bytes`. Members that are nil are left out.
-- Decoding runs the same checks as the initializers, so an item without content fails to decode.
-- `sizeInBytes` and `durationInSeconds` are counts (`Cardinal`). Decoding refuses a negative or fractional value.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/json-feed", branch: "main")`
+- `.product(name: "JSON Feed", package: "json-feed")`
+- `.product(name: "JSON Feed Foundation Integration", package: "json-feed")`
+
+## Products
+
+- `JSON Feed` (library)
+- `JSON Feed Foundation Integration` (library)
+
+## Traits
+
+- `Foundation`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### JSON_Feed
+
+- `JSONFeed` (enum)
+- `JSONFeed.Attachment` (struct)
+- `JSONFeed.Author` (struct)
+- `JSONFeed.Error` (enum)
+- `JSONFeed.Feed` (struct)
+- `JSONFeed.Hub` (struct)
+- `JSONFeed.Item` (struct)
