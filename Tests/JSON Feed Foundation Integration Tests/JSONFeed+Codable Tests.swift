@@ -37,6 +37,30 @@
         }
 
         @Test
+        func `hubs and attachments survive JSON under their specified member names`() throws {
+            let url = try IETF.RFC.`3986`.URI("https://example.com/episode.mp3")
+            let attachments = [
+                JSONFeed.Attachment(url: url, mimeType: .mp3, title: "A", sizeInBytes: Cardinal(UInt(1)), durationInSeconds: Cardinal(UInt(180))),
+                JSONFeed.Attachment(url: url, mimeType: .mp3, sizeInBytes: Cardinal(UInt(2)), duration: .seconds(90)),
+            ]
+            let feed = JSONFeed.Feed(
+                title: "My Blog",
+                hubs: [JSONFeed.Hub(type: "WebSub", url: url)],
+                items: [try JSONFeed.Item(id: "1", contentText: "Hello", attachments: attachments)]
+            )
+
+            let encoded = try JSONEncoder().encode(feed)
+            let written = String(decoding: encoded, as: UTF8.self)
+            let read = try JSONDecoder().decode(JSONFeed.Feed.self, from: encoded)
+
+            #expect(read == feed)
+            #expect(read.items.first?.attachments?.map(\.duration) == [.seconds(180), .seconds(90)])
+            #expect(
+                ["\"hubs\"", "\"mime_type\"", "\"size_in_bytes\"", "\"duration_in_seconds\""].allSatisfy { written.contains($0) }
+            )
+        }
+
+        @Test
         func `a feed decodes the specified member names`() throws {
             let document = """
                 {

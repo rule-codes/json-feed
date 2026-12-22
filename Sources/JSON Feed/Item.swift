@@ -4,7 +4,7 @@ public import IETF_RFC_5646
 
 extension JSONFeed {
 
-    @frozen public struct Item: Hashable, Sendable {
+    @frozen public struct Item: Hashable {
 
         public let id: String
 

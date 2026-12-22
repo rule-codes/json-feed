@@ -3,7 +3,7 @@ public import IETF_RFC_5646
 
 extension JSONFeed {
 
-    @frozen public struct Feed: Hashable, Sendable {
+    @frozen public struct Feed: Hashable {
 
         public let version: IETF.RFC.`3986`.URI
 

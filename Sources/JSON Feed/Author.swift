@@ -2,7 +2,7 @@ public import IETF_RFC_3986
 
 extension JSONFeed {
 
-    @frozen public struct Author: Hashable, Sendable {
+    @frozen public struct Author: Hashable {
 
         public let name: String?
 
