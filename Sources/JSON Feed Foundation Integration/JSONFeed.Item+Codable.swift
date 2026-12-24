@@ -118,7 +118,8 @@
         fileprivate var rfc3339: IETF.RFC.`3339`.DateTime {
             let offsetSeconds = timezoneOffsetSeconds
             do throws(IETF.RFC.`3339`.Offset.Error) {
-                let offset = try IETF.RFC.`3339`.Offset(seconds: offsetSeconds)
+                let offset: IETF.RFC.`3339`.Offset =
+                    offsetSeconds == 0 ? .utc : try IETF.RFC.`3339`.Offset(seconds: offsetSeconds)
                 return IETF.RFC.`3339`.DateTime(
                     time: Calendar.Gregorian.Moment(secondsSinceEpoch: secondsSinceEpoch + offsetSeconds),
                     offset: offset
