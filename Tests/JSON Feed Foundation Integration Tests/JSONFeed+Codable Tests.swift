@@ -177,6 +177,22 @@
             #expect(object?["date_modified"] as? String == "2025-01-02T09:30:00+01:00")
         }
 
+        @Test(arguments: [(253_402_300_800, 0), (253_402_300_799, 3_600), (-62_167_219_201, 0)])
+        func `an item with a date outside the years 0000 to 9999 is refused while encoding`(
+            seconds: Int,
+            offsetSeconds: Int
+        ) throws {
+            let item = try JSONFeed.Item(
+                id: "1",
+                contentText: "Hello",
+                datePublished: IETF.RFC.`5322`.DateTime(secondsSinceEpoch: seconds, timezoneOffsetSeconds: offsetSeconds)
+            )
+
+            #expect(throws: EncodingError.self) {
+                _ = try JSONEncoder().encode(item)
+            }
+        }
+
         @Test
         func `an item with an RFC 5322 date is rejected while decoding`() throws {
             let document = """

@@ -1,6 +1,5 @@
 #if Foundation
 
-    import Calendar_Gregorian
     public import JSON_Feed
     import IETF_RFC_3339
     import IETF_RFC_3986_Foundation_Integration
@@ -8,6 +7,7 @@
     import IETF_RFC_5322_Foundation_Integration
     import IETF_RFC_5646
     import IETF_RFC_3986
+    import Time
 
     extension JSONFeed.Item: Encodable, Decodable {
 
@@ -74,8 +74,8 @@
             try container.encodeIfPresent(summary, forKey: .summary)
             try container.encodeIfPresent(image, forKey: .image)
             try container.encodeIfPresent(bannerImage, forKey: .bannerImage)
-            try container.encodeIfPresent(datePublished?.rfc3339.description, forKey: .datePublished)
-            try container.encodeIfPresent(dateModified?.rfc3339.description, forKey: .dateModified)
+            try container.encodeIfPresent(Self.string(datePublished, at: encoder, forKey: .datePublished), forKey: .datePublished)
+            try container.encodeIfPresent(Self.string(dateModified, at: encoder, forKey: .dateModified), forKey: .dateModified)
             try container.encodeIfPresent(authors, forKey: .authors)
             try container.encodeIfPresent(tags, forKey: .tags)
             try container.encodeIfPresent(language, forKey: .language)
@@ -84,6 +84,27 @@
     }
 
     extension JSONFeed.Item {
+
+        fileprivate static func string(
+            _ date: IETF.RFC.`5322`.DateTime?,
+            at encoder: some Encoder,
+            forKey key: CodingKeys
+        ) throws(EncodingError) -> String? {
+            guard let date else {
+                return nil
+            }
+            do throws(IETF.RFC.`3339`.DateTime.Error) {
+                return try date.rfc3339().description
+            } catch {
+                throw EncodingError.invalidValue(
+                    date,
+                    EncodingError.Context(
+                        codingPath: encoder.codingPath + [key],
+                        debugDescription: "RFC 3339 cannot write this date: \(error)"
+                    )
+                )
+            }
+        }
 
         fileprivate static func date(
             _ string: String?,
@@ -115,18 +136,17 @@
             )
         }
 
-        fileprivate var rfc3339: IETF.RFC.`3339`.DateTime {
-            let offsetSeconds = timezoneOffsetSeconds
+        fileprivate func rfc3339() throws(IETF.RFC.`3339`.DateTime.Error) -> IETF.RFC.`3339`.DateTime {
+            let offset: IETF.RFC.`3339`.Offset
             do throws(IETF.RFC.`3339`.Offset.Error) {
-                let offset: IETF.RFC.`3339`.Offset =
-                    offsetSeconds == 0 ? .utc : try IETF.RFC.`3339`.Offset(seconds: offsetSeconds)
-                return IETF.RFC.`3339`.DateTime(
-                    time: Calendar.Gregorian.Moment(secondsSinceEpoch: secondsSinceEpoch + offsetSeconds),
-                    offset: offset
-                )
+                offset = timezoneOffsetSeconds == 0 ? .utc : try IETF.RFC.`3339`.Offset(seconds: timezoneOffsetSeconds)
             } catch {
-                return IETF.RFC.`3339`.DateTime(time: time, offset: .utc)
+                offset = .utc
             }
+            return try IETF.RFC.`3339`.DateTime(
+                Time.Instant(secondsSinceUnixEpoch: Int64(secondsSinceEpoch)),
+                offset: offset
+            )
         }
     }
 
