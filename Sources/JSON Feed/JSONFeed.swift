@@ -1,3 +1,3 @@
-@frozen public enum JSONFeed {
+public enum JSONFeed {
 
 }
