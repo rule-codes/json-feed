@@ -48,7 +48,7 @@
                 icon: try container.decodeIfPresent(IETF.RFC.`3986`.URI.self, forKey: .icon),
                 favicon: try container.decodeIfPresent(IETF.RFC.`3986`.URI.self, forKey: .favicon),
                 authors: try container.decodeIfPresent([JSONFeed.Author].self, forKey: .authors),
-                language: Self.language(in: container),
+                language: container.language(forKey: .language),
                 expired: try container.decodeIfPresent(Bool.self, forKey: .expired),
                 hubs: try container.decodeIfPresent([JSONFeed.Hub].self, forKey: .hubs),
                 items: try container.decode([JSONFeed.Item].self, forKey: .items)
@@ -72,19 +72,6 @@
             try container.encodeIfPresent(expired, forKey: .expired)
             try container.encodeIfPresent(hubs, forKey: .hubs)
             try container.encode(items, forKey: .items)
-        }
-    }
-
-    extension JSONFeed.Feed {
-
-        fileprivate static func language(
-            in container: KeyedDecodingContainer<CodingKeys>
-        ) -> IETF.RFC.`5646`.Tag? {
-            do {
-                return try container.decodeIfPresent(IETF.RFC.`5646`.Tag.self, forKey: .language)
-            } catch {
-                return nil
-            }
         }
     }
 

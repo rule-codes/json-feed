@@ -190,14 +190,65 @@ struct `JSONFeed Tests` {
 
     @Test
     func `an attachment states its duration as a Duration`() throws {
-        let attachment = JSONFeed.Attachment(
+        let attachment = try JSONFeed.Attachment(
             url: try IETF.RFC.`3986`.URI("https://example.com/audio.mp3"),
             mimeType: .mp3,
+            title: "Audio",
+            sizeInBytes: 5,
             duration: .seconds(300)
         )
 
+        #expect(attachment.url.value == "https://example.com/audio.mp3")
+        #expect(attachment.mimeType == .mp3)
+        #expect(attachment.title == "Audio")
+        #expect(attachment.sizeInBytes == 5)
         #expect(attachment.durationInSeconds == 300)
         #expect(attachment.duration == Swift::Duration.seconds(300))
+    }
+
+    @Test
+    func `an attachment without a stated duration has none`() throws {
+        let attachment = JSONFeed.Attachment(
+            url: try IETF.RFC.`3986`.URI("https://example.com/audio.mp3"),
+            mimeType: .mp3
+        )
+
+        #expect(attachment.duration == nil)
+    }
+
+    @Test(arguments: [
+        (Swift::Duration.zero, UInt.zero),
+        (.milliseconds(999), 0),
+        (.milliseconds(1_999), 1),
+        (.seconds(Int.max), UInt(Int.max)),
+        (.seconds(UInt.max), UInt.max),
+    ])
+    func `an attachment keeps the whole seconds of a duration`(duration: Swift::Duration, seconds: UInt) throws {
+        let attachment = try JSONFeed.Attachment(
+            url: try IETF.RFC.`3986`.URI("https://example.com/audio.mp3"),
+            mimeType: .mp3,
+            duration: duration
+        )
+
+        #expect(attachment.durationInSeconds == Cardinal(seconds))
+        #expect(attachment.duration == .seconds(seconds))
+    }
+
+    @Test(arguments: [
+        Swift::Duration.nanoseconds(-1),
+        .seconds(-300),
+        .seconds(UInt.max) + .seconds(1),
+    ])
+    func `an attachment refuses a duration below zero or past the largest count`(duration: Swift::Duration) throws {
+        let url = try IETF.RFC.`3986`.URI("https://example.com/audio.mp3")
+
+        #expect(
+            throws: JSONFeed.Error.invalidDuration(
+                description: "Expected a duration from 0 to \(UInt.max) seconds, got: \(duration)"
+            )
+        ) {
+            _ = try JSONFeed.Attachment(url: url, mimeType: .mp3, duration: duration)
+        }
     }
 
     @Test

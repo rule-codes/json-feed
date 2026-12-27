@@ -54,7 +54,7 @@
                 ),
                 authors: try container.decodeIfPresent([JSONFeed.Author].self, forKey: .authors),
                 tags: try container.decodeIfPresent([String].self, forKey: .tags),
-                language: Self.language(in: container),
+                language: container.language(forKey: .language),
                 attachments: try container.decodeIfPresent(
                     [JSONFeed.Attachment].self,
                     forKey: .attachments
@@ -129,10 +129,9 @@
     extension IETF.RFC.`5322`.DateTime {
 
         fileprivate init(rfc3339 dateTime: IETF.RFC.`3339`.DateTime) {
-            let offset = Int64(dateTime.offset.seconds)
             self.init(
-                secondsSinceEpoch: Int64(dateTime.time.seconds) - offset,
-                timezoneOffsetSeconds: offset
+                secondsSinceEpoch: Time.Instant(dateTime).seconds,
+                timezoneOffsetSeconds: Int64(dateTime.offset.seconds)
             )
         }
 
@@ -147,19 +146,6 @@
                 Time.Instant(secondsSinceUnixEpoch: secondsSinceEpoch),
                 offset: offset
             )
-        }
-    }
-
-    extension JSONFeed.Item {
-
-        fileprivate static func language(
-            in container: KeyedDecodingContainer<CodingKeys>
-        ) -> IETF.RFC.`5646`.Tag? {
-            do {
-                return try container.decodeIfPresent(IETF.RFC.`5646`.Tag.self, forKey: .language)
-            } catch {
-                return nil
-            }
         }
     }
 

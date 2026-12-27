@@ -37,15 +37,17 @@
             let url = try Self.address()
             let mimeType = try Self.audio()
             Self.record("JSONFeed.Attachment.init(url:mimeType:title:sizeInBytes:duration:)", expected: 0) {
-                Benchmark.consume(
-                    JSONFeed.Attachment(
-                        url: url,
-                        mimeType: mimeType,
-                        title: "A",
-                        sizeInBytes: Cardinal(UInt(1)),
-                        duration: .seconds(180)
+                do {
+                    Benchmark.consume(
+                        try JSONFeed.Attachment(
+                            url: url,
+                            mimeType: mimeType,
+                            title: "A",
+                            sizeInBytes: Cardinal(UInt(1)),
+                            duration: .seconds(180)
+                        )
                     )
-                )
+                } catch {}
             }
         }
 

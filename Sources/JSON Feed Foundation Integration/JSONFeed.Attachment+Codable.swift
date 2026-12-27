@@ -37,8 +37,8 @@
             try container.encode(url, forKey: .url)
             try container.encode(mimeType, forKey: .mimeType)
             try container.encodeIfPresent(title, forKey: .title)
-            try container.encodeIfPresent(sizeInBytes.map { Int(clamping: $0) }, forKey: .sizeInBytes)
-            try container.encodeIfPresent(durationInSeconds.map { Int(clamping: $0) }, forKey: .durationInSeconds)
+            try container.encodeIfPresent(sizeInBytes.map { UInt($0) }, forKey: .sizeInBytes)
+            try container.encodeIfPresent(durationInSeconds.map { UInt($0) }, forKey: .durationInSeconds)
         }
     }
 

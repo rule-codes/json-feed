@@ -27,12 +27,16 @@ extension JSONFeed {
             title: String? = nil,
             sizeInBytes: Cardinal? = nil,
             duration: Swift::Duration
-        ) {
+        ) throws(JSONFeed.Error) {
+            guard duration >= .zero, let seconds = UInt(exactly: duration.attoseconds / 1_000_000_000_000_000_000) else {
+                throw .invalidDuration(description: "Expected a duration from 0 to \(UInt.max) seconds, got: \(duration)")
+            }
+
             self.url = url
             self.mimeType = mimeType
             self.title = title
             self.sizeInBytes = sizeInBytes
-            self.durationInSeconds = Cardinal(UInt(clamping: duration.components.seconds))
+            self.durationInSeconds = Cardinal(seconds)
         }
     }
 }
@@ -41,6 +45,6 @@ extension JSONFeed.Attachment {
 
     public var duration: Swift::Duration? {
         guard let seconds = durationInSeconds else { return nil }
-        return .seconds(Int(clamping: seconds))
+        return .seconds(UInt(seconds))
     }
 }
