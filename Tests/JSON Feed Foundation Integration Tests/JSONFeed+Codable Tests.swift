@@ -179,8 +179,8 @@
 
         @Test(arguments: [(253_402_300_800, 0), (253_402_300_799, 3_600), (-62_167_219_201, 0)])
         func `an item with a date outside the years 0000 to 9999 is refused while encoding`(
-            seconds: Int,
-            offsetSeconds: Int
+            seconds: Int64,
+            offsetSeconds: Int64
         ) throws {
             let item = try JSONFeed.Item(
                 id: "1",

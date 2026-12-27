@@ -129,9 +129,9 @@
     extension IETF.RFC.`5322`.DateTime {
 
         fileprivate init(rfc3339 dateTime: IETF.RFC.`3339`.DateTime) {
-            let offset = dateTime.offset.seconds
+            let offset = Int64(dateTime.offset.seconds)
             self.init(
-                secondsSinceEpoch: Int(dateTime.time.seconds) - offset,
+                secondsSinceEpoch: Int64(dateTime.time.seconds) - offset,
                 timezoneOffsetSeconds: offset
             )
         }
@@ -144,7 +144,7 @@
                 offset = .utc
             }
             return try IETF.RFC.`3339`.DateTime(
-                Time.Instant(secondsSinceUnixEpoch: Int64(secondsSinceEpoch)),
+                Time.Instant(secondsSinceUnixEpoch: secondsSinceEpoch),
                 offset: offset
             )
         }
