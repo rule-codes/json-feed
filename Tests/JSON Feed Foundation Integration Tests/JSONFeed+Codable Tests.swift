@@ -41,8 +41,8 @@
         func `hubs and attachments survive JSON under their specified member names`() throws {
             let url = try IETF.RFC.`3986`.URI("https://example.com/episode.mp3")
             let attachments = [
-                JSONFeed.Attachment(url: url, mimeType: .mp3, title: "A", sizeInBytes: Cardinal(UInt(1)), durationInSeconds: Cardinal(UInt(180))),
-                try JSONFeed.Attachment(url: url, mimeType: .mp3, sizeInBytes: Cardinal(UInt(2)), duration: .seconds(90)),
+                JSONFeed.Attachment(url: url, mimeType: .mp3, title: "A", sizeInBytes: Cardinal.one, durationInSeconds: Cardinal(180)),
+                try JSONFeed.Attachment(url: url, mimeType: .mp3, sizeInBytes: Cardinal(2), duration: .seconds(90)),
             ]
             let feed = JSONFeed.Feed(
                 title: "My Blog",
@@ -328,8 +328,8 @@
             let attachment = JSONFeed.Attachment(
                 url: try IETF.RFC.`3986`.URI("https://example.com/e.mp3"),
                 mimeType: .mp3,
-                sizeInBytes: Cardinal(UInt.max),
-                durationInSeconds: Cardinal(UInt.max)
+                sizeInBytes: Cardinal.max,
+                durationInSeconds: Cardinal.max
             )
 
             #expect(try JSONDecoder().decode(JSONFeed.Attachment.self, from: JSONEncoder().encode(attachment)) == attachment)

@@ -25,8 +25,8 @@
                         url: url,
                         mimeType: mimeType,
                         title: "A",
-                        sizeInBytes: Cardinal(UInt(1)),
-                        durationInSeconds: Cardinal(UInt(180))
+                        sizeInBytes: Cardinal.one,
+                        durationInSeconds: Cardinal(180)
                     )
                 )
             }
@@ -43,7 +43,7 @@
                             url: url,
                             mimeType: mimeType,
                             title: "A",
-                            sizeInBytes: Cardinal(UInt(1)),
+                            sizeInBytes: Cardinal.one,
                             duration: .seconds(180)
                         )
                     )
@@ -56,7 +56,7 @@
             let attachment = JSONFeed.Attachment(
                 url: try Self.address(),
                 mimeType: try Self.audio(),
-                durationInSeconds: Cardinal(UInt(180))
+                durationInSeconds: Cardinal(180)
             )
             Self.record("JSONFeed.Attachment.duration", expected: 0) {
                 Benchmark.consume(attachment.duration)
